@@ -13,4 +13,4 @@ export function Wuerfel({ n, klein = false, gold = false }: { n: number; klein?:
   );
 }
 
-export const SPIELERFARBEN = ['#E7B33D', '#3B82C4', '#2FA37A', '#D9644A', '#8B6BC9', '#E08BB0'];
+export const SPIELERFARBEN = ['#E7B33D', '#3B82C4', '#2FA37A', '#D9644A', '#8B6BC9', '#E08BB0', '#5FB8C9', '#A3B847', '#C98A52', '#9AA7B8'];

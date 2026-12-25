@@ -83,7 +83,7 @@ export const REGELN_SCHOCKEN: RegelAbschnitt[] = [
     titel: 'Eine Runde am Tisch',
     liste: [
       'Jeder würfelt mit drei Würfeln bis zu dreimal und legt Würfel zur Seite. Wer anfängt, bestimmt, wie oft maximal gewürfelt wird.',
-      'Wer die schlechtere Hand hat, verliert die Runde und bekommt Deckel.',
+      'Wer die schlechteste Hand hat, verliert die Runde und bekommt Deckel.',
       'In der App: „… hat verloren“ antippen und die Deckelzahl wählen.',
     ],
   },
@@ -103,8 +103,9 @@ export const REGELN_SCHOCKEN: RegelAbschnitt[] = [
     titel: 'Die zwei Hälften',
     liste: [
       '13 Deckel liegen zu Beginn in der Mitte. Der Verlierer einer Runde nimmt die Deckel von dort.',
-      'Ist die Mitte leer, holt sich der Verlierer die Deckel vom anderen Spieler.',
-      'Es wird immer nur so viel genommen, wie noch da ist (z. B. bei 1 Deckel in der Mitte nur 1).',
+      'Ist die Mitte leer, bekommt der Verlierer die Deckel vom Spieler mit der besten Hand. Ab drei Spielern fragt die App, wer das war.',
+      'Wer keine Deckel hat, wenn die Mitte leer ist, ist in dieser Hälfte raus und kann sie nicht mehr verlieren.',
+      'Es wird immer nur so viel genommen, wie noch da ist (z. B. bei 1 Deckel in der Mitte nur 1). Auch der Spieler mit der besten Hand gibt höchstens so viele ab, wie er hat.',
       'Hat jemand alle 13 Deckel, hat er die Hälfte verloren. Dann liegen wieder alle 13 in der Mitte und die zweite Hälfte beginnt.',
     ],
   },
@@ -112,7 +113,8 @@ export const REGELN_SCHOCKEN: RegelAbschnitt[] = [
     titel: 'Spielende und Finale',
     liste: [
       'Wer beide Hälften verliert, hat das Spiel verloren.',
-      'Hat jeder eine Hälfte verloren (1:1), gibt es das Finale: eine dritte Hälfte mit wieder 13 Deckeln in der Mitte. Wer sie verliert, verliert das Spiel.',
+      'Haben zwei verschiedene Spieler je eine Hälfte verloren, spielen nur diese beiden das Finale: eine dritte Hälfte mit wieder 13 Deckeln in der Mitte. Wer sie verliert, verliert das Spiel.',
+      'In der Rangliste bekommen alle außer dem Verlierer einen Sieg.',
       'Traditionell zahlt der Verlierer die nächste Runde.',
     ],
   },

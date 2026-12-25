@@ -1,7 +1,7 @@
 # Würfelspiele
 
 Punkteblock für Würfelspiele, läuft als PWA komplett offline. Die Würfel bleiben physisch, die App trägt nur ein.
-Erstes Spiel: **Kniffel** (2–6 Spieler).
+Erstes Spiel: **Kniffel** (1–10 Spieler).
 
 **Eintragen:** die fünf gewürfelten Augen antippen → die App zeigt, was jedes freie Feld bringt → Feld antippen.
 Alternativ ein Feld direkt antippen und die Punkte wählen. Zelle im Punkteblock antippen = ändern/löschen, ↶ = rückgängig.

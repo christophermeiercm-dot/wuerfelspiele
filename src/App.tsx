@@ -17,7 +17,7 @@ type SpielId = Variante | 'schocken' | 'schach';
 const SPIELE: { id: SpielId; titel: string; untertitel: string; augen: number; gold: boolean; symbol?: string }[] = [
   { id: 'kniffel', titel: VARIANTEN.kniffel.titel, untertitel: 'Der Klassiker mit 13 Feldern', augen: 5, gold: true },
   { id: 'yahtzee', titel: VARIANTEN.yahtzee.titel, untertitel: 'Mit Prämie für weitere Yahtzee und Joker-Regel', augen: 6, gold: false },
-  { id: 'schocken', titel: 'Schocken', untertitel: 'Zu zweit: Deckel zählen, zwei Hälften', augen: 1, gold: false },
+  { id: 'schocken', titel: 'Schocken', untertitel: '2 bis 10 Spieler: Deckel zählen, zwei Hälften', augen: 1, gold: false },
   { id: 'schach', titel: 'Schach', untertitel: 'Zu zweit an einem Gerät, mit allen Regeln', augen: 0, gold: false, symbol: '♞\uFE0E' },
 ];
 

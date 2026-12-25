@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FELD_HINWEIS, OBERER_BLOCK, UNTERER_BLOCK, VARIANTEN, erlaubteFelder, feldName, freieFelder, moeglicheWerte, summen,
   type Feld, type Variante,
@@ -7,37 +7,27 @@ import { Wuerfel, SPIELERFARBEN } from './Wuerfel';
 import { RegelnKnopf } from './RegelnKnopf';
 import { REGELN } from './regeln';
 import { entferneErgebnis, speichereErgebnis } from './rangliste';
-import { NamenListe } from './Rangliste';
+import { NamenEingabe, uebernimmNamen } from './Namen';
 import { eintragen, laden, neuesSpiel, rangliste, rueckgaengig, speichern, spielZuEnde, type Spiel } from './spiel';
 
 
 export function Spielblock({ variante, zurueck }: { variante: Variante; zurueck: () => void }) {
   const [spiel, setSpiel] = useState<Spiel | null>(() => laden(variante));
+  const [vorgabe, setVorgabe] = useState(['', '']);
   useEffect(() => speichern(variante, spiel), [variante, spiel]);
 
-  if (!spiel) return <Einrichtung variante={variante} zurueck={zurueck} start={namen => setSpiel(neuesSpiel(namen, variante))} />;
-  return <Partie spiel={spiel} setSpiel={setSpiel} zurueck={zurueck} neu={() => setSpiel(null)} />;
+  if (!spiel) return <Einrichtung variante={variante} vorgabe={vorgabe} zurueck={zurueck} start={namen => setSpiel(neuesSpiel(namen, variante))} />;
+  return <Partie spiel={spiel} setSpiel={setSpiel} zurueck={zurueck} neu={() => { setVorgabe(uebernimmNamen(spiel.spieler.map(s => s.name))); setSpiel(null); }} />;
 }
 
-function Einrichtung({ variante, zurueck, start }: { variante: Variante; zurueck: () => void; start: (namen: string[]) => void }) {
-  const [namen, setNamen] = useState(['', '']);
+function Einrichtung({ variante, vorgabe, zurueck, start }: { variante: Variante; vorgabe: string[]; zurueck: () => void; start: (namen: string[]) => void }) {
+  const [namen, setNamen] = useState(vorgabe);
   return (
     <main className="seite">
       <Leiste titel={VARIANTEN[variante].titel} zurueck={zurueck}><RegelnKnopf titel={VARIANTEN[variante].titel} abschnitte={REGELN[variante]} symbol /></Leiste>
       <section className="karte">
         <h2>Wer spielt mit?</h2>
-        <NamenListe />
-        {namen.map((n, i) => (
-          <label key={i} className="feld">
-            Spieler {i + 1}
-            <input value={n} placeholder={`Spieler ${i + 1}`} maxLength={16} list="bekannte-namen"
-              onChange={e => setNamen(namen.map((x, k) => (k === i ? e.target.value : x)))} />
-          </label>
-        ))}
-        <div className="zeile">
-          {namen.length < 6 && <button className="knopf zweit" onClick={() => setNamen([...namen, ''])}>+ Spieler</button>}
-          {namen.length > 1 && <button className="knopf zweit" onClick={() => setNamen(namen.slice(0, -1))}>− Letzter</button>}
-        </div>
+        <NamenEingabe namen={namen} setNamen={setNamen} min={1} />
         <button className="knopf haupt" onClick={() => start(namen)}>Spiel starten →</button>
         <div className="zeile"><RegelnKnopf titel={VARIANTEN[variante].titel} abschnitte={REGELN[variante]} /></div>
       </section>
@@ -83,7 +73,7 @@ function Partie({ spiel, setSpiel, zurueck, neu }: {
           onClick={() => { if (confirm('Spiel beenden und neu beginnen? Der Stand geht verloren.')) neu(); }}>⟲</button>
       </Leiste>
 
-      <section className="karte dran" style={{ ['--farbe' as string]: SPIELERFARBEN[spiel.dran % 6] }}>
+      <section className="karte dran" style={{ ['--farbe' as string]: SPIELERFARBEN[spiel.dran % SPIELERFARBEN.length] }}>
         <span className="avatar">{aktuell.name.slice(0, 1).toUpperCase()}</span>
         <span className="wer"><small>Dran ist</small><strong>{aktuell.name}</strong></span>
         <span className="runde"><small>Runde {Math.min(13, Object.keys(aktuell.blatt).length + 1)}/13</small><b>{summen(aktuell.blatt, aktuell.zusatz).gesamt} Punkte</b></span>
@@ -147,6 +137,12 @@ function Partie({ spiel, setSpiel, zurueck, neu }: {
 function Block({ spiel, waehle }: { spiel: Spiel; waehle: (spieler: number, feld: Feld) => void }) {
   const alle = useMemo(() => spiel.spieler.map(s => summen(s.blatt, s.zusatz)), [spiel]);
   const hatZusatz = spiel.spieler.some(s => s.zusatz > 0);
+  // Bei vielen Spielern scrollt der Block seitlich: die Spalte von dem, der dran ist, neben die Feldnamen holen.
+  const rolle = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const kopf = rolle.current?.querySelectorAll<HTMLElement>('thead th');
+    if (rolle.current && kopf?.[spiel.dran + 1]) rolle.current.scrollLeft = kopf[spiel.dran + 1].offsetLeft - kopf[0].offsetWidth;
+  }, [spiel.dran]);
   const zeile = (f: Feld) => (
     <tr key={f}>
       <th scope="row">{feldName(f, spiel.variante)}</th>
@@ -166,9 +162,9 @@ function Block({ spiel, waehle }: { spiel: Spiel; waehle: (spieler: number, feld
   return (
     <section className="karte block">
       <h2>Punkteblock</h2>
-      <div className="scroll">
+      <div className="scroll" ref={rolle}>
         <table>
-          <thead><tr><th />{spiel.spieler.map((s, i) => <th key={i} className={i === spiel.dran ? 'aktiv' : ''} style={{ borderBottom: `3px solid ${SPIELERFARBEN[i % 6]}` }}>{s.name}</th>)}</tr></thead>
+          <thead><tr><th />{spiel.spieler.map((s, i) => <th key={i} className={i === spiel.dran ? 'aktiv' : ''} style={{ borderBottom: `3px solid ${SPIELERFARBEN[i % SPIELERFARBEN.length]}` }}>{s.name}</th>)}</tr></thead>
           <tbody>
             {OBERER_BLOCK.map(zeile)}
             {summe('Oben', i => alle[i].oben)}

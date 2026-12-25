@@ -10,7 +10,7 @@ button { cursor: pointer; touch-action: manipulation; }
 button:disabled { opacity: .4; cursor: default; }
 h1, h2 { margin: 0 0 .5rem; }
 h2 { font-size: 1.05rem; }
-.seite { max-width: 34rem; margin: 0 auto; padding: 0 1rem 4rem; padding-top: env(safe-area-inset-top); display: grid; gap: .9rem; align-content: start; }
+.seite { max-width: 34rem; margin: 0 auto; padding: 0 1rem 4rem; padding-top: env(safe-area-inset-top); display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; align-content: start; }
 .neben { color: var(--grau); font-size: .85rem; margin: 0; }
 .kopf { text-align: center; padding: 2rem 0 .5rem; }
 .kopf h1 { font-size: 2rem; font-weight: 800; }
@@ -150,6 +150,20 @@ td button { width: 100%; min-width: 2.6rem; min-height: 2.2rem; border: 0; backg
 .wert-knopf small { font-size: .65rem; color: var(--grau); font-weight: 600; }
 .mitte + .neben + .knopf.haupt, .neben.mitte + .knopf.haupt { margin-top: .9rem; }
 
+.spielerliste { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.spielerliste li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: .6rem; padding: .45rem .55rem; border-radius: .9rem; background: var(--ivory); border-left: 5px solid var(--farbe); }
+.spielerliste .avatar { width: 2.1rem; height: 2.1rem; font-size: .95rem; box-shadow: none; }
+.spielerliste .name, .spielerliste .stand { display: grid; }
+.spielerliste .name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spielerliste small { font-size: .7rem; color: var(--grau); }
+.spielerliste .stand { justify-items: center; }
+.spielerliste .stand b { font-size: 1.3rem; line-height: 1.1; }
+.spielerliste .knopf { width: auto; margin: 0; }
+.spielerliste .raus { opacity: .55; }
+.spielerliste .verlierer { background: #fdecea; }
+.geber { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.geber .knopf { overflow: hidden; text-overflow: ellipsis; }
+
 /* --- Schach --- */
 .schachicon { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; font-size: 1.7rem; line-height: 1; color: var(--blau); border-radius: 24%; background: linear-gradient(145deg, #fff, #e9edf4); box-shadow: 0 3px 8px rgba(15,46,87,.18); }
 .schach-status { gap: .6rem; padding: .8rem 1rem; }
@@ -198,3 +212,10 @@ td button { width: 100%; min-width: 2.6rem; min-height: 2.2rem; border: 0; backg
 .letzte li button { grid-column: 2; grid-row: 1 / span 2; }
 .icon.klein { width: 2rem; height: 2rem; font-size: .8rem; }
 .namen .feld { margin-bottom: .5rem; }
+
+/* --- Viele Spieler: Punkteblock scrollt seitlich, Feldnamen bleiben stehen --- */
+.anzahl { margin-bottom: .7rem; }
+.block th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+.block .summe th:first-child { background: var(--ivory); }
+.block .gesamt th:first-child { background: var(--blau); }
+.block thead th { max-width: 6rem; overflow: hidden; text-overflow: ellipsis; }
